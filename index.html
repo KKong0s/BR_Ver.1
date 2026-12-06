@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบหุ่น BR 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering proposal a Robocon team reads before buying parts
+   IDEA a set of shop drawings: section of the field, side elevations to scale, a bill of materials
+   PICTURE field cross-section with every height the BR must reach, then one exact side view per variant
+   COLOUR white paper, black ink, concrete planes, cardboard for blocks, field red/blue/green, safety yellow on the recommended variant only
+   TYPE Anuphan for headings + IBM Plex Sans Thai for text
+   LAYOUT title and verdict across the top, section drawing full width below; each variant = drawing left, principle + parts right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe6);--mute:light-dark(#55554f,#a9a8a1);--con:light-dark(#d8d8d4,#3a3a36);--con2:light-dark(#efefec,#262624);--line:light-dark(#c4c4be,#4a4a45);--yel:#ffe600;--earth:light-dark(#c9a46a,#a9864f);--red:#df2222;--blue:light-dark(#3200ff,#6f63ff);--green:light-dark(#286432,#3f8f4c);--l1:light-dark(#f5f0c8,#3b3926)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.con{background:var(--con2)}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.muted{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--con)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+svg text{font-family:"IBM Plex Sans Thai",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg)}
+.hero svg{display:block;width:100%;min-width:880px;max-width:1240px;height:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+.pc b{display:block;font-family:Anuphan,sans-serif;font-size:15px}
+.pc .n{font-family:Anuphan,sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:700;white-space:nowrap}
+.pc.rec{background:var(--yel);border-color:#111;color:#111}
+.pc small{display:block;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.g td{background:var(--con2);font-weight:600}
+tr.t td{font-weight:700;border-bottom:2px solid var(--ink);font-size:16px}
+.cmp td:first-child{font-weight:600;width:20%}
+.cmp td.hl{background:color-mix(in srgb,var(--yel) 35%,transparent)}
+.var{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.draw{position:sticky;top:70px}
+.draw svg{display:block;width:100%;height:auto;max-height:78vh}
+ol.key{margin:10px 0 0;padding:0;list-style:none;columns:2;column-gap:20px;font-size:14px}
+ol.key li{break-inside:avoid;margin-bottom:6px;display:flex;gap:8px}
+ol.key span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;display:grid;place-items:center;font-weight:600}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.tag.y{background:var(--yel);color:#111;border-color:#111}
+.pros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.pros div{border-top:3px solid var(--ink);padding-top:8px}
+.pros ul{margin:0;padding-left:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);transition:border-color .2s}
+.step.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--yel)}
+.step svg{display:block;width:100%;height:auto}
+.step p{font-size:14px;margin:6px 0 0}
+.step b{font-family:Anuphan,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 0;padding:0;list-style:none}
+.route li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--bg);flex:1 1 150px;position:relative}
+.route li b{display:block;font-family:Anuphan,sans-serif;font-size:15px}
+.route li em{font-style:normal;font-size:12px;color:var(--mute)}
+.tl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px}
+.bar{display:flex;height:38px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden;white-space:nowrap;border-right:1px solid var(--bg);color:#111}
+.k-mv{background:#d8d8d4}.k-bd{background:#c9a46a}.k-ball{background:#9fd0f0}.k-cl{background:#ffe600}.k-sp{background:repeating-linear-gradient(45deg,#eee 0 6px,#ccc 6px 12px)}.k-fl{background:#f0a0a0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--con)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chk{margin:0;padding-left:20px}
+.chk li{margin-bottom:8px;max-width:75ch}
+.note{border-left:4px solid var(--ink);padding:6px 0 6px 14px;margin:14px 0;font-size:15px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.var,.two,.top{grid-template-columns:minmax(0,1fr)}.draw{position:static}.draw svg{max-height:none;max-width:520px;margin:0 auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.pros{grid-template-columns:minmax(0,1fr)}ol.key{columns:1}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}.stack tr.g td::before,.stack tr.t td::before{content:none}.tl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.step{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" id="overview">
+ <div class="wrap top">
+  <div>
+   <h1>หุ่น BR ตัวบน: สามแบบ งบไม่เกิน 18,000 บาท</h1>
+   <p class="lede">แนะนำให้สร้าง <b>แบบ B</b> เพราะเป็นแบบเดียวในงบกลางที่ขึ้น L2 ไปวาง Mustika ได้ ซึ่งให้ 250 คะแนน เท่ากับ Tower บน L1 เกือบสี่ต้น ทั้งสามแบบใช้แชสซีตัว U ชุดเดียวกัน จึงเริ่มจากแบบ A แล้วต่อขาลมเป็น B และเพิ่มชิ้นส่วนเป็น C ได้โดยไม่ต้องรื้อของเดิม</p>
+  </div>
+  <div class="pick" id="pick"></div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="สารบัญ">
+ <a href="#rules">ตัวเลขจากกติกา</a><a href="#compare">เทียบสามแบบ</a><a href="#A">แบบ A</a><a href="#B">แบบ B</a><a href="#C">แบบ C</a><a href="#climb">การปีน L2</a><a href="#clamp">มือจับ</a><a href="#power">ไฟฟ้า</a><a href="#auto">ระบบอัตโนมัติ</a><a href="#time">แผน 180 วินาที</a><a href="#check">ต้องยืนยัน</a>
+</nav>
+
+<section class="band hero">
+ <div class="wrap">
+  <figure>
+   <div class="scroll"><svg id="hero" viewBox="-60 -2260 4010 2360" role="img" aria-label="ภาพตัดสนามด้านข้าง: L1 สูง 600 มม. L2 สูงกว่า L1 300 มม. Tower สูง 900 มม. และ Central Pillar สูง 800 มม. บน L2 ที่ BR ต้องเอื้อมถึง"></svg></div>
+   <figcaption>ภาพตัดด้านข้างของสนาม ความสูงตามสเกลจริง ระยะแนวนอนย่อลงเพื่อให้อยู่ในภาพเดียว ตัวเลขทั้งหมดจาก Rulebook V1.1 หมวด 2 และ 11 หุ่นในภาพคือแบบ B กำลังวาง Mustika บน Central Pillar โดยคร่อมเสาไว้ในช่องกลางของแชสซี</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band con" id="rules">
+ <div class="wrap">
+  <h2>ตัวเลขในกติกาที่กำหนดรูปร่างของ BR</h2>
+  <p>ทุกขนาดในแบบด้านล่างมาจากตารางนี้ ข้อที่อ้างอิงเป็นเลขข้อของ Rulebook ฉบับอังกฤษ V1.1</p>
+  <div class="scroll"><table class="stack" id="rulesT"><thead><tr><th>ข้อกำหนด</th><th>ค่าในกติกา</th><th>ผลต่อแบบ</th><th>ข้อ</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="compare">
+ <div class="wrap">
+  <h2>สามแบบเทียบกัน: แบบ B ได้คะแนนต่อบาทสูงสุด</h2>
+  <p>คะแนนเป้าหมายนับเฉพาะคะแนนที่ BR วางเอง ไม่รวมคะแนนส่งบล็อกของ TR (5 คะแนนต่อบล็อก) และสมมติว่า TR ส่งบล็อกทันตามแผน ราคาคำนวณจากตารางวัสดุของแต่ละแบบ</p>
+  <div class="scroll"><table class="cmp" id="cmpT"></table></div>
+ </div>
+</section>
+
+<section class="band con" id="A"><div class="wrap var" id="secA"></div></section>
+<section class="band" id="B"><div class="wrap var" id="secB"></div></section>
+<section class="band con" id="C"><div class="wrap var" id="secC"></div></section>
+
+<section class="band" id="climb">
+ <div class="wrap">
+  <h2>การปีนจาก L1 ขึ้น L2 ใช้ขาสองคู่สลับกันหกจังหวะ</h2>
+  <p>L2 สูงกว่า L1 300 มม. และไม่มีบันได (หมวด 2) ล้อขนาดที่ใส่ในกรอบ 700 มม. ข้ามขั้นนี้ไม่ได้ แบบ B และ C จึงใช้ขาหน้าและขาหลังที่ยืดได้ 320 มม. ด้วยกระบอกลม ขาหลังมีล้อขับที่เท้า หุ่นจึงเดินหน้าได้ระหว่างที่ตัวลอยอยู่ แต่ละจังหวะใช้ราว 2 วินาที รวมประมาณ 12–15 วินาที</p>
+  <div style="margin:10px 0 16px"><button id="play" type="button">เล่นลำดับทีละจังหวะ</button></div>
+  <div class="steps" id="steps"></div>
+  <p class="note">ขาลง L2 → L1 ทำย้อนลำดับ: ถอยจนเซนเซอร์กันตกด้านหลังเห็นขอบ ยืดขาหลังลงพื้น L1 ถอยต่อจนขาหน้าพ้นขอบ ยืดขาหน้า ถอยจนพ้นผนังแล้วหดขาทั้งคู่ จุดศูนย์ถ่วงของหุ่นต้องอยู่ระหว่างขาหน้ากับขาหลังตลอด จึงวางแบตเตอรี่และขวดลมไว้ท้ายหุ่นถ่วงน้ำหนักเสาลิฟต์</p>
+ </div>
+</section>
+
+<section class="band con" id="clamp">
+ <div class="wrap two">
+  <figure>
+   <svg id="clampSvg" viewBox="-80 -70 860 860" role="img" aria-label="มุมมองด้านบนของแชสซีตัว U และมือจับที่ปรับช่วงได้ 190 ถึง 380 มม. รองรับ Earth Block, Sky Block และลูก Mustika" style="width:100%;height:auto;max-width:560px;display:block"></svg>
+   <figcaption>มุมมองด้านบน หน้าหุ่นอยู่ด้านบนของภาพ เส้นประคือ Sky Block และ Mustika ในตำแหน่งเดียวกับ Earth Block</figcaption>
+  </figure>
+  <div>
+   <h2>มือจับตัวเดียวจับได้ทั้งสามวัตถุ</h2>
+   <p>แชสซีเป็นรูปตัว U ช่องกลางกว้าง 400 มม. หุ่นขับคร่อมบล็อกให้บล็อกอยู่กลางช่อง ปากจับสองข้างวิ่งบนราง MGN12 ตัวเดียวกัน ขับด้วยเซอร์โว 25 kg·cm ผ่านเฟืองสะพานคู่ที่หมุนสวนทางกัน ปากจับทั้งสองข้างจึงหุบเข้ากึ่งกลางพร้อมกันเสมอ บล็อกไม่ถูกดันเบี้ยว</p>
+   <ul>
+    <li><b>Earth Block 350 มม. ~600 ก.</b> ปากจับหุบที่ 350 แผ่นยาง EVA หนา 10 มม. ยุบเล็กน้อยกันลื่น</li>
+    <li><b>Sky Block 200 มม. ~220 ก.</b> หุบที่ 200 ไม่ต้องเปลี่ยนชิ้นส่วน</li>
+    <li><b>Mustika Ø210 มม.</b> แผ่นจับมีร่องรูปตัว V ลึก 25 มม. ลูกบอลนั่งในร่องโดยไม่ต้องบีบแรง ลูกวอลเลย์บอลห้ามทาสีหรือเคลือบ จึงจับด้วยแรงเสียดทานของยางเท่านั้น</li>
+   </ul>
+   <p>ช่วงหุบของปากจับ 190–380 มม. เซนเซอร์ ToF VL53L0X ตัวหนึ่งติดที่คานหลังปากจับ ชี้เข้าช่อง U ใช้ตรวจว่ามีวัตถุอยู่กลางช่องแล้วก่อนสั่งหุบ อีกตัวชี้ลงพื้นวัดว่าบล็อกถูกยกพ้นพื้นแล้ว เพราะกติกาห้ามลากหรือไถบล็อก (4.4.1)</p>
+   <p>เพราะหุ่นคร่อมวัตถุ เวลายกบล็อกขึ้นสูง น้ำหนักยังอยู่ในฐานล้อ หุ่นไม่หน้าทิ่ม และตอนวางบน Tower หรือ Central Pillar หุ่นคร่อมเสาหรือ Tower ไว้ในช่องกลาง จึงจัดตำแหน่งได้ด้วยการวัดระยะจากผนังด้านในช่อง U สองข้าง</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="power">
+ <div class="wrap">
+  <h2>ระบบไฟฟ้า: ปุ่ม E-Stop ตัดไฟทั้งหุ่นทางสายตรง</h2>
+  <p>แบตเตอรี่ LiPo 3S มีแรงดัน nominal 11.1 V และสูงสุดตอนชาร์จเต็ม 12.6 V อยู่ในเกณฑ์ 24 V และ 42 V ของกติกา (11.13, 11.14) ปุ่ม E-Stop แบบหน้าสัมผัสปกติปิด (NC) ต่ออนุกรมกับคอยล์รีเลย์ 40 A เมื่อกดปุ่ม คอยล์หมดไฟ รีเลย์ตัดบัส 12 V ทั้งหมด และถ้าสายหลุดก็ตัดไฟเช่นกัน (12.2) Freeze/Resume ทำในซอฟต์แวร์ผ่านรีโมทไร้สาย ไม่ใช้ปุ่ม E-Stop</p>
+  <figure>
+   <div class="scroll"><svg id="pwr" viewBox="0 0 1060 460" role="img" aria-label="แผนผังไฟฟ้า: แบตเตอรี่ผ่านฟิวส์ สวิตช์หลัก รีเลย์ที่ E-Stop ควบคุม ไปยังบัส 12 V แล้วแยกไปไดรเวอร์มอเตอร์ บั๊กคอนเวอร์เตอร์ และวาล์วลม" style="width:100%;min-width:780px;height:auto;display:block"></svg></div>
+   <figcaption>บล็อกเส้นประใช้เฉพาะแบบ B และ C รีโมทใช้ ESP-NOW ซึ่งส่งบนคลื่น Wi-Fi 802.11 หรือ Bluetooth LE ตามที่กติกาอนุญาต (11.9)</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band con" id="auto">
+ <div class="wrap">
+  <h2>ระบบอัตโนมัติ: เครื่องสถานะบน ESP32 กับการรีเซ็ตตำแหน่งจากผนัง</h2>
+  <div class="two">
+   <div>
+    <p>BR ต้องอัตโนมัติ 100% และรับข้อมูลจาก TR ไม่ได้ (11.2, 11.11) โปรแกรมจึงเป็นลำดับสถานะที่หุ่นตัดสินใจจากเซนเซอร์ของตัวเองเท่านั้น</p>
+    <h3>รู้ตำแหน่งตัวเองได้อย่างไร</h3>
+    <ul>
+     <li><b>Dead reckoning:</b> encoder ที่มอเตอร์ขับ + มุมหันจาก IMU BNO055 คำนวณตำแหน่งทุก 10 มิลลิวินาที</li>
+     <li><b>รีเซ็ตจากผนัง:</b> ToF สองตัวต่อด้านวัดระยะถึงรั้วขอบ L1, Center Divider หรือผนัง L2 ถ้าสองตัววัดได้ไม่เท่ากัน แปลว่าหุ่นเอียง ใช้แก้มุมหันและพิกัดแกนหนึ่งได้ทันที</li>
+     <li><b>จุดสังเกตสี:</b> เซนเซอร์สี TCS34725 ใต้แชสซีหาสีเขียวของ Building Spot และสีของ Transfer Area ใช้ค่า RGB จากหมวด 14 ของกติกา</li>
+     <li><b>แบบ C เพิ่มล้อวัดระยะอิสระ (odometry pod)</b> ซึ่งไม่ลื่นไถลตามล้อขับ ตำแหน่งจึงแม่นขึ้นหลังปีนหรือชน</li>
+    </ul>
+    <h3>รู้ว่าผ่าน Sanctuary Mandate แล้วได้อย่างไร</h3>
+    <p>BR นับเองว่าสร้าง Complete Tower ครบสองต้นแล้ว (ต้นหนึ่งอยู่ใน Shared Area) จากนั้นจึงไปรอรับ Mustika ที่ Transfer Area ไม่ต้องรับสัญญาณจาก TR ส่วนคนขับ TR ดูสนามเองว่าครบแล้วก่อนไปหยิบลูก</p>
+    <h3>Retry</h3>
+    <p>โปรแกรมจำว่าทำงานถึงขั้นไหน เมื่อ Retry ที่ L1 Retry Zone (ใช้ได้หลังหุ่นขึ้น L1 เต็มตัวแล้ว, 5.3.1) ทีมกดเลือกขั้นที่จะเริ่มต่อด้วยปุ่มบนหุ่นตอนวางหุ่น แล้วกด Start ใหม่</p>
+   </div>
+   <div>
+    <h3 style="margin-top:0">ลำดับงานของ BR ในแมตช์</h3>
+    <ol class="route" id="route"></ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="time">
+ <div class="wrap">
+  <h2>แผน 180 วินาที: แบบ B เหลือเวลาสำรองราว 30 วินาทีไว้ Retry</h2>
+  <p>เวลาในแต่ละช่วงเป็นค่าประมาณจากความเร็วที่ออกแบบ (ขับ ~0.7 ม./วินาที, ลิฟต์ขึ้นลงเต็มช่วง ~2 วินาที) ยังไม่ได้วัดจริง ระยะทางจริงขึ้นกับแบบแปลนใน Appendix ที่ยังไม่มีในโฟลเดอร์กติกา</p>
+  <div class="tl" id="tl"></div>
+  <div class="legend"><span><i class="k-mv"></i>เดินทาง</span><span><i class="k-bd"></i>สร้าง Tower</span><span><i class="k-ball"></i>รับและวาง Mustika</span><span><i class="k-cl"></i>ปีน L2</span><span><i class="k-fl"></i>พลิก Sky Block คู่แข่ง</span><span><i class="k-sp"></i>เวลาสำรอง</span></div>
+ </div>
+</section>
+
+<section class="band con" id="check">
+ <div class="wrap two">
+  <div>
+   <h2>ต้องยืนยันก่อนสั่งซื้อของ</h2>
+   <ol class="chk">
+    <li><b>Appendix แบบแปลนสนาม</b> ตำแหน่ง Building Spot, Transfer Area, L1 Shared Area และความกว้างทางลาด ยังไม่มีในโฟลเดอร์ จะเปลี่ยนเส้นทางและเวลาในแผน 180 วินาที</li>
+    <li><b>LiPo แบบซองห่อหดถือเป็น “adhesive-sealed” หรือไม่ (11.16.1)</b> ถ้าคณะกรรมการตีความว่าห้าม ให้เปลี่ยนเป็นแพ็ก Li-ion 18650 3S2P พร้อม BMS ราคาใกล้กัน</li>
+    <li><b>ESP-NOW นับเป็น Wi-Fi (IEEE 802.11) หรือไม่</b> ESP-NOW ส่งบนชั้นกายภาพของ Wi-Fi แต่ถ้ากรรมการไม่รับ ให้ใช้ Bluetooth LE แทนบน ESP32 ตัวเดิม</li>
+    <li><b>Freeze ขณะถือบล็อก</b> กติกาให้หยุด actuator ทุกตัว (11.4) แต่ถ้าเซอร์โวปล่อยแรงบล็อกจะตก ให้ถามว่าการคงตำแหน่งเซอร์โวไว้ถือเป็นการหยุดหรือไม่</li>
+    <li><b>ขวด PET (11.15)</b> ใช้ขวดน้ำอัดลมที่ทนแรงดัน สภาพดี เติมไม่เกิน 550 kPa ติดเซฟตี้วาล์ว 600 kPa และให้กรรมการตรวจตอน Inspection</li>
+    <li><b>แบบ C ถือ Sky Block บนชั้นพัก</b> นับเป็นการถือบล็อก 1 ก้อน รวมกับในมือจับได้ไม่เกิน 2 ก้อน (4.4.2) และห้ามมีบล็อกบนชั้นพักขณะรับ Mustika</li>
+    <li><b>การคร่อม Tower ใน Shared Area</b> ถ้าคู่แข่งกำลังจะใช้ Tower เดียวกัน อาจถูกมองว่าขัดขวาง (6.5) ให้ BR ถอยออกทันทีหลังวางเสร็จ</li>
+   </ol>
+  </div>
+  <div>
+   <h2>อุปกรณ์ที่ไม่ได้อยู่ในงบหุ่น</h2>
+   <p>ของเหล่านี้ไม่ได้ติดบนหุ่น ทีมอาจมีอยู่แล้ว ถ้าต้องซื้อใหม่รวมราว 3,000–3,500 บาท</p>
+   <div class="scroll"><table class="stack" id="toolsT"><thead><tr><th>อุปกรณ์</th><th>ใช้ทำอะไร</th><th class="r">ราคาโดยประมาณ</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">ควรสร้างสนามซ้อมจำลองอย่างน้อยหนึ่งมุม: แท่น L1 สูง 600 มม. พร้อมทางลาด และขั้น L2 สูง 300 มม. จากไม้อัด ใช้ทดสอบการปีนก่อนแข่ง เพราะเป็นจุดที่เสี่ยงที่สุดของแบบ B และ C</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <p>ราคาเป็นการประเมินจากราคาตลาดออนไลน์ในไทย (ธันวาคม 2026) ยังไม่ได้ตรวจกับร้านจริง คลาดเคลื่อนได้ราว ±15% และยังไม่รวมค่าส่ง ควรกันเงินสำรอง 5–10% ไว้เสมอ น้ำหนักหุ่นเป็นค่าประมาณ น้ำหนักรวม TR + BR ต้องไม่เกิน 60 กก. (11.8)</p>
+ <p>อ้างอิง: ABU Robocon 2027 Official Rulebook V1.1, ฉบับแปล ABU-TPA และสรุปกติกาในโฟลเดอร์ “กติกา”</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Bill of materials ---------- */
+const G=['โครงสร้าง','ระบบขับเคลื่อน','ลิฟต์ยก','มือจับ','ขาปีน L2 และระบบลม','สมองและเซนเซอร์','ไฟฟ้าและความปลอดภัย','รีโมท'];
+const base=[
+ [0,'อะลูมิเนียมโปรไฟล์ 2020','ตัดตามสั่ง รวมยาว 6 ม. (แชสซี U + เสาลิฟต์)',6,110,'ม.'],
+ [0,'ฉากมุม, T-nut, สกรู M5','ชุดประมาณ 60 จุดต่อ',1,450],
+ [0,'แผ่นฐาน ACP 4 มม. หรือไม้อัด 9 มม.','ตัดรูปตัว U 680×680 มม.',1,250],
+ [0,'เส้นพลาสติก PETG','1 กก. สำหรับพิมพ์เฟือง ตัวยึด ปากจับ',1,450],
+ [1,'มอเตอร์เกียร์ JGB37-520 12V 178 rpm มี encoder','ขับล้อ 4 ล้อ จับคู่ซ้าย-ขวา',4,380],
+ [1,'ล้อยาง 80 มม. พร้อมดุมและคัปปลิ้ง 6 มม.','',4,120],
+ [1,'ล้อลูกบอล (ball caster) 1 นิ้ว','ปลายแขนตัว U กันหน้าทิ่ม',2,60],
+ [2,'มอเตอร์เกียร์ JGB37-520 12V 60 rpm มี encoder','ม้วนเชือกดึงลิฟต์',1,380],
+ [2,'รางลิ้นชักลูกปืน 3 ตอน 500 มม. รับ 45 กก.','2 คู่ ซ้อนเป็นลิฟต์ 2 ชั้น',2,220,'คู่'],
+ [2,'เชือก Dyneema 2 มม. 10 ม. + รอกลูกปืน 6 ตัว','สายดึงแบบ cascade',1,260],
+ [3,'เซอร์โว DS3225 25 kg·cm','ขับเฟืองสะพานคู่',1,450],
+ [3,'ราง MGN12H ยาว 450 มม. + บล็อก 2 ตัว','รางให้ปากจับซ้าย-ขวา',1,520],
+ [3,'แผ่นยาง EVA 10 มม. + ยางกันลื่น','บุปากจับ พร้อมร่อง V สำหรับลูกบอล',1,120],
+ [5,'ESP32 DevKit V1','ตัวควบคุมหลัก',1,180],
+ [5,'ไดรเวอร์มอเตอร์ BTS7960 43A','ล้อซ้าย, ล้อขวา, ลิฟต์',3,170],
+ [5,'IMU BNO055','มุมหันและมุมเอียง',1,650],
+ [5,'เซนเซอร์ระยะ ToF VL53L0X','วัดผนัง 2 + ตรวจวัตถุในช่อง U 2',4,85],
+ [5,'เซนเซอร์สี TCS34725','หา Building Spot และ Transfer Area',2,140],
+ [5,'ลิมิตสวิตช์','ปลายลิฟต์ ปลายปากจับ กันชนหน้า',8,15],
+ [6,'แบตเตอรี่ LiPo 3S 11.1V 2200 mAh 35C','ใช้ 1 ลูก สำรอง 1 ลูก',2,520],
+ [6,'บั๊กคอนเวอร์เตอร์ XL4015 5A','5 V ลอจิก, 6.8 V เซอร์โว',2,90],
+ [6,'ปุ่ม E-Stop หัวเห็ด 22 มม. สีแดง NC + กล่อง + ป้าย STOP','ต่อสายตรงบนหุ่น',1,180],
+ [6,'รีเลย์ 12V 40A + ฟิวส์ 30A + สวิตช์หลัก','วงจรตัดไฟ',1,220],
+ [6,'สายซิลิโคน 14/22 AWG, ขั้ว XT60, ท่อหด','',1,450],
+ [7,'รีโมท Start / Freeze / Resume','ESP32 + ปุ่ม 3 ปุ่ม + 18650 + กล่อง',1,380]
+];
+const legs=[
+ [0,'อะลูมิเนียมโปรไฟล์ 2020 เพิ่ม','ยึดขาปีน',1,110,'ม.'],
+ [4,'กระบอกลม SC25×320 แบบสองทาง','ขาหน้า 1 + ขาหลัง 1 (ต่อคานคู่)',2,550],
+ [4,'โซลินอยด์วาล์ว 5/2 4V210-08 12V','',2,280],
+ [4,'รางลิ้นชักลูกปืน 350 มม. รับ 45 กก.','นำทางขาไม่ให้บิด',2,160,'คู่'],
+ [4,'เกจวัดลม + เซฟตี้วาล์ว 0.6 MPa','คุมไม่ให้เกิน 600 kPa',1,200],
+ [4,'วาล์วปรับความเร็วลม (speed controller)','ขาขยับนุ่ม ไม่กระแทก',4,60],
+ [4,'สายลม PU 6 มม. 5 ม. + ข้อต่อ','',1,300],
+ [4,'ฝาขวด PET + วาล์วเติมลม + ท่อร่วม','ต่อขวด 1.5 ลิตร',3,90,'ขวด'],
+ [4,'โมดูล MOSFET 2 ช่อง','ขับโซลินอยด์',1,80],
+ [4,'ล้อ omni 60 มม.','เท้าขาหน้า',2,120],
+ [5,'เซนเซอร์กันตก IR ชี้ลงพื้น','มุมหน้า 2 มุมหลัง 2 (ขอบ L2 ไม่มีรั้ว)',4,60],
+ [5,'ลิมิตสวิตช์เพิ่ม','ปลายขา, เท้าแตะผนัง',4,15]
+];
+const plusC=[
+ [3,'เซอร์โว DS3225 ตัวที่ 2 + ลูกปืน 6806 ×2','ปากจับหมุนพลิก Sky Block',1,570],
+ [3,'ชั้นพัก Sky Block: เซอร์โว MG996R + แผ่นอะลูมิเนียมรูปส้อม','ถือบล็อกที่สองได้',1,330],
+ [4,'ฝาขวด PET + วาล์วเติมลม (ขวดที่ 4)','ปีนได้ราว 3 ครั้งต่อแมตช์',1,90,'ขวด'],
+ [5,'ล้อ omni 58 มม. สำหรับ odometry pod','ล้อวัดระยะอิสระ',2,200],
+ [5,'encoder แบบหมุน 600 P/R','ติดล้อวัดระยะ',2,280],
+ [5,'เซนเซอร์ระยะไกล ToF VL53L1X (4 ม.)','หา Central Pillar และผนังไกล',2,300],
+ [5,'เซนเซอร์สี TCS34725 ตัวที่ 3','ดูสีหน้าบนของ Sky Block',1,140]
+];
+const BOM={A:base,B:base.concat(legs),C:base.concat(legs,plusC)};
+const total=k=>BOM[k].reduce((s,r)=>s+r[3]*r[4],0);
+const T={A:total('A'),B:total('B'),C:total('C')};
+const LIM=18000;
+
+/* ---------- Variant facts ---------- */
+const VAR={
+ A:{name:'แบบ A ช่างก่อ L1',short:'A',wt:'~11 กก.',tag:'งบเริ่มต้น',score:'140–210',
+  sum:'หุ่นสร้าง Tower บน L1 อย่างเดียว ขึ้นทางลาดไป L1 แล้ววิ่งรับบล็อกจาก Transfer Area ไปวางบน Building Spot ทีละก้อน ไม่ขึ้น L2 จึงวาง Mustika ไม่ได้',
+  how:['เริ่มที่ Start/Retry Zone บนพื้นล่าง ขับขึ้นทางลาด (ชัน 9.7°) ด้วยล้อขับ 4 ล้อ แรงบิดรวมพอสำหรับหุ่น 11 กก. ใช้ IMU ตรวจมุมเอียงว่าถึงบน L1 แล้ว','ไปจอดคร่อมบล็อกที่ TR วางไว้ใน Transfer Area ToF ในช่อง U ยืนยันว่าบล็อกอยู่กลางช่อง เซอร์โวหุบปากจับ ลิฟต์ยกพ้นพื้น 30 มม.','ขับไป Building Spot หาด้วยเซนเซอร์สีเขียว ลดลิฟต์วางบล็อก ก้อนที่สองยกให้ก้นบล็อกสูง 370 มม. ก่อนวาง Sky Block ยกก้นถึง 720 มม. ลิฟต์สองชั้นยืดได้ถึงความสูงรวม 1,195 มม.','วงจรนี้ซ้ำ 3 เที่ยวต่อ Tower ได้ Tower ละ 70 คะแนนบน L1'],
+  pros:['ถูกและง่ายที่สุด สร้างเสร็จได้ใน 4–5 สัปดาห์','กลไกน้อย จุดเสียน้อย เหมาะฝึกระบบอัตโนมัติก่อน','เหลือเงินราว 7,000 บาท ไว้ซื้อชุดขา B ภายหลัง'],
+  cons:['ไม่ขึ้น L2 จึงไม่มีทาง 250 คะแนนจาก Mustika','ถือได้ทีละก้อน วิ่ง 3 เที่ยวต่อ Tower','คะแนนสูงสุดถูกจำกัดที่ Tower บน L1'],
+  key:[[1,'แชสซีตัว U โปรไฟล์ 2020 ช่องกลาง 400 มม.'],[2,'ล้อขับ 80 มม. × 4 มอเตอร์ JGB37'],[3,'เสาลิฟต์ชั้นที่ 1 สูง 690 มม.'],[4,'เสาลิฟต์ชั้นที่ 2 ยืดได้ถึง 1,195 มม.'],[5,'ปากจับยาง EVA บนราง MGN12'],[6,'กล่องไฟฟ้า ESP32 + LiPo 3S'],[7,'ปุ่ม E-Stop สีแดง ป้าย STOP'],[8,'ToF และเซนเซอร์สีใต้แชสซี']],
+  pose:{v:'A',c:525,obj:'E'}},
+ B:{name:'แบบ B นักปีน L2 ขาลม',short:'B',wt:'~14 กก.',tag:'แนะนำ',score:'390',
+  sum:'แบบ A บวกขาลมสองคู่สำหรับปีนขึ้น L2 สร้าง Tower บน L1 สองต้นให้ผ่าน Sanctuary Mandate รับ Mustika ที่ Transfer Area แล้วปีนขึ้น L2 ไปวางบน Central Pillar',
+  how:['ทำงานช่วงแรกเหมือนแบบ A: สร้าง Tower ที่ Building Spot ของทีมบน L1 หนึ่งต้น และใน L1 Shared Area หนึ่งต้น ครบเงื่อนไข Sanctuary Mandate (2 ต้น, 1 ต้นอยู่ใน Shared Area)','ไปจอดที่ Transfer Area ยกปากจับที่เปิดรอไว้สูงราว 250 มม. เหนือพื้น L1 ให้ TR ส่งลูกเข้ามือ ToF ในช่อง U เห็นลูกแล้วหุบปากจับร่อง V (ลูกห้ามแตะพื้น, 4.4.3)','ขับไปที่ผนัง L2 ปีนด้วยขาลมหกจังหวะ ใช้ลม 3 ขวด PET 1.5 ลิตรที่ 550 kPa กระบอก SC25 ที่ 4 บาร์ให้แรง 196 N ต่อตัว รับหุ่น 14 กก. ได้สบาย ลมพอปีนสองครั้ง','บน L2 ยกลูกให้ก้นลูกสูงกว่า 830 มม. ขับคร่อม Central Pillar จน ToF ด้านข้างวัดว่าเสาอยู่กลางช่อง เปิดปากจับ ลูกตกลงหลุมเสาลึก ~30 มม. แล้วถอยออก'],
+  pros:['เข้าถึง 250 คะแนนของ Mustika ซึ่งเป็นคะแนนก้อนใหญ่ที่สุดในเกม','ระบบลมเร็ว ราคาถูก ปีนครบในราว 12–15 วินาที','แชสซีเดียวกับ A เริ่มทดสอบจาก A ได้เลย'],
+  cons:['ลมจำกัด ปีนได้ราว 2 ครั้งต่อแมตช์ ต้องเติมลมทุกแมตช์','ต้องมีสนามซ้อมขั้นสูง 300 มม. เพื่อจูนลำดับปีน','ยังถือบล็อกได้ทีละก้อน'],
+  key:[[1,'แชสซีตัว U โปรไฟล์ 2020'],[2,'ล้อขับหลัก 80 มม. (มอเตอร์ JGB37)'],[3,'เสาลิฟต์ชั้นที่ 1'],[4,'เสาลิฟต์ชั้นที่ 2 ยืดสุด 1,195 มม.'],[5,'ปากจับร่อง V ถือ Mustika'],[6,'กล่องไฟฟ้า + LiPo 3S'],[7,'ปุ่ม E-Stop'],[9,'ขาหน้า: กระบอกลม SC25×320 + ล้อ omni'],[10,'ขาหลัง: กระบอกลม + ล้อขับที่เท้า'],[11,'ขวดลม PET 1.5 ลิตร × 3 วางตามยาว'],[8,'เซนเซอร์กันตกหน้า-หลัง']],
+  pose:{v:'B',c:935,obj:'ball'}},
+ C:{name:'แบบ C นักปีนสองบล็อก',short:'C',wt:'~15.5 กก.',tag:'งบเต็ม',score:'390 + แย่ง Sky',
+  sum:'แบบ B บวกชั้นพัก Sky Block ให้ถือได้ 2 ก้อนต่อเที่ยว ปากจับหมุนพลิก Sky Block ได้ ล้อวัดระยะอิสระให้ตำแหน่งแม่นขึ้น และลมขวดที่ 4 ให้ปีนได้ราว 3 ครั้ง',
+  how:['เที่ยวแรกของแต่ละ Tower: หยิบ Sky Block ขึ้นสุดลิฟต์ เซอร์โวพับส้อมเข้ามารองใต้บล็อกที่ความสูง 735 มม. ปากจับปล่อยแล้วลงไปหยิบ Earth Block ก้อนแรก ถือ 2 ก้อนพร้อมกัน','วาง Earth ก้อนแรก กลับไปรับ Earth ก้อนที่สอง วางแล้วยกปากจับขึ้นไปจับ Sky Block บนส้อม ส้อมพับออก วางปิดยอด Tower ได้ใน 2 เที่ยวแทน 3 เที่ยว','ปากจับข้างหนึ่งหมุนด้วยเซอร์โว อีกข้างหมุนอิสระบนลูกปืน ยก Sky Block พ้นยอด Tower 60 มม. หมุน 180° แล้ววางกลับ ใช้พลิก Sky Block ของคู่แข่งใน Shared Area ให้เป็นสีทีมเรา (3.5.8) และแก้กรณี TR ส่งบล็อกหงายผิดสี','หลังวาง Mustika ถ้ายังมีเวลา ไล่พลิก Sky Block ของคู่แข่งบน Tower ใน L2 Shared Area ได้ต้นละ 80 คะแนน'],
+  pros:['สร้าง Tower เร็วกว่า B ราว 30% เพราะถือ 2 ก้อนต่อเที่ยว','พลิก Sky Block คู่แข่งได้ ชิงคะแนนและได้เปรียบตอนตัดสินเสมอ (9.3)','ตำแหน่งแม่นกว่าเพราะล้อวัดระยะไม่ลื่นไถล'],
+  cons:['เหลือเงินสำรองไม่ถึง 1,000 บาท ถ้าชิ้นไหนเสียต้องหาเงินเพิ่ม','กลไกมากขึ้น การพลิกบล็อกเสี่ยงทำตก ซึ่งโดน Forced Retry','โปรแกรมซับซ้อนสุด ควรมีเวลาพัฒนา 3 เดือนขึ้นไป'],
+  key:[[1,'แชสซีตัว U'],[2,'ล้อขับหลัก'],[3,'เสาลิฟต์ชั้นที่ 1'],[4,'เสาลิฟต์ชั้นที่ 2'],[5,'ปากจับหลัก'],[12,'ชั้นพัก Sky Block แบบส้อมพับ'],[13,'แกนหมุนพลิกบล็อก (เซอร์โว + ลูกปืน)'],[9,'ขาหน้าลม'],[10,'ขาหลังลม + ล้อขับที่เท้า'],[11,'ขวดลม PET × 4'],[14,'ล้อวัดระยะ odometry pod'],[7,'ปุ่ม E-Stop']],
+  pose:{v:'C',c:525,obj:'E',fork:true}}
+};
+
+/* ---------- SVG helpers (mm, y up) ---------- */
+function robot(o){
+ const v=o.v,ox=o.x||0,B=o.base||0,R=o.raise||0,legsOn=v!=='A';
+ const X=x=>ox+x,Y=h=>-(B+R+h),F=h=>-(B+h);
+ const rc=(x0,x1,h0,h1,ref,a)=>`<rect x="${X(x0)}" y="${ref(h1)}" width="${x1-x0}" height="${h1-h0}" ${a||''}/>`;
+ const ln='stroke="var(--ink)" stroke-width="5"';
+ let s='';
+ const c=o.c==null?175:o.c;
+ // object inside U slot (behind near rail)
+ if(o.obj==='E')s+=rc(315,665,c-175,c+175,Y,'fill="var(--earth)" stroke="var(--ink)" stroke-width="4"');
+ if(o.obj==='S')s+=rc(390,590,c-100,c+100,Y,'fill="var(--red)" stroke="var(--ink)" stroke-width="4"');
+ if(o.obj==='ball')s+=`<circle cx="${X(490)}" cy="${Y(c)}" r="105" fill="#fff" stroke="var(--ink)" stroke-width="4"/><path d="M${X(400)} ${Y(c+50)} Q${X(490)} ${Y(c-10)} ${X(585)} ${Y(c+40)}" fill="none" stroke="#2a4fd0" stroke-width="14"/><path d="M${X(395)} ${Y(c-40)} Q${X(490)} ${Y(c-90)} ${X(580)} ${Y(c-50)}" fill="none" stroke="#f2c200" stroke-width="14"/>`;
+ // rear leg + rear wheel
+ const rDown=legsOn&&o.rl;
+ const rwy=rDown?F(40):Y(40);
+ if(legsOn){s+=`<line x1="${X(60)}" y1="${Y(90)}" x2="${X(60)}" y2="${rwy}" ${ln}/>`+rc(48,72,110,440,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="4"');}
+ else s+=rc(45,75,40,60,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="3"');
+ s+=`<circle cx="${X(60)}" cy="${rwy}" r="40" fill="#222" stroke="var(--ink)" stroke-width="3"/><circle cx="${X(60)}" cy="${rwy}" r="12" fill="var(--con)"/>`;
+ // main wheel
+ s+=`<circle cx="${X(330)}" cy="${Y(40)}" r="40" fill="#222" stroke="var(--ink)" stroke-width="3"/><circle cx="${X(330)}" cy="${Y(40)}" r="12" fill="var(--con)"/>`;
+ // front leg
+ if(legsOn){const fy=o.fl?F(30):Y(45);s+=`<line x1="${X(440)}" y1="${Y(90)}" x2="${X(440)}" y2="${fy}" ${ln}/>`+rc(428,452,110,440,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="4"')+`<circle cx="${X(440)}" cy="${fy}" r="30" fill="var(--con2)" stroke="var(--ink)" stroke-width="4"/>`;}
+ // odometry pod (C)
+ if(v==='C')s+=`<line x1="${X(190)}" y1="${Y(50)}" x2="${X(200)}" y2="${Y(29)}" ${ln}/><circle cx="${X(200)}" cy="${Y(29)}" r="29" fill="var(--con2)" stroke="var(--ink)" stroke-width="4"/>`;
+ // front caster
+ s+=rc(640,662,24,50,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="3"')+`<circle cx="${X(651)}" cy="${Y(12)}" r="12" fill="var(--ink)"/>`;
+ // rail (near side)
+ s+=rc(0,680,50,110,Y,'fill="var(--con)" fill-opacity=".9" stroke="var(--ink)" stroke-width="5"');
+ // electronics box + battery
+ s+=rc(20,250,110,230,Y,'fill="var(--con2)" stroke="var(--ink)" stroke-width="4"')+rc(40,200,125,175,Y,'fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 8"');
+ let top=230;
+ if(legsOn){s+=rc(75,245,236,326,Y,'rx="40" fill="#cfe7f5" fill-opacity=".8" stroke="var(--ink)" stroke-width="4"');top=326;}
+ // E-stop
+ s+=rc(98,122,top,top+30,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="3"')+`<ellipse cx="${X(110)}" cy="${Y(top+42)}" rx="34" ry="14" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/>`;
+ // mast
+ const st2=Math.min(1195,Math.max(690,c+260));
+ s+=rc(250,280,110,690,Y,'fill="var(--con)" stroke="var(--ink)" stroke-width="4"')+rc(282,300,st2-585,st2,Y,'fill="var(--con2)" stroke="var(--ink)" stroke-width="4"');
+ // fork shelf (C)
+ if(o.fork){s+=rc(270,284,690,742,Y,'fill="var(--ink)"')+rc(284,600,735,747,Y,'fill="var(--ink)"')+rc(390,590,747,947,Y,'fill="var(--blue)" stroke="var(--ink)" stroke-width="4"');}
+ // carriage + jaw (near side, translucent)
+ s+=rc(300,336,c-40,c+40,Y,'fill="var(--ink)"')+rc(336,660,c-70,c+70,Y,'fill="var(--con)" fill-opacity=".55" stroke="var(--ink)" stroke-width="4"');
+ if(v==='C')s+=`<circle cx="${X(490)}" cy="${Y(c)}" r="32" fill="var(--con2)" stroke="var(--ink)" stroke-width="5"/><path d="M${X(468)} ${Y(c+28)} A36 36 0 1 0 ${X(522)} ${Y(c+18)}" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
+ // sensors
+ s+=rc(668,684,60,84,Y,'fill="var(--green)"')+rc(495,525,44,50,Y,'fill="var(--green)"');
+ if(legsOn)s+=rc(-4,10,52,66,Y,'fill="var(--green)"');
+ // callouts
+ if(o.nums){
+  const P={1:[600,80],2:[330,40],3:[265,420],4:[291,st2-60],5:[600,c+70],6:[150,200],7:[110,top+42],8:[676,72],9:[440,300],10:[60,300],11:[160,281],12:[560,741],13:[490,c],14:[200,29]};
+  const keys=VAR[v].key.map(k=>k[0]);
+  for(const n of keys){const p=P[n];s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="30" fill="var(--yel)" stroke="#111" stroke-width="4"/><text x="${X(p[0])}" y="${Y(p[1])+12}" text-anchor="middle" font-size="34" font-weight="700" style="fill:#111;stroke:none">${n}</text>`;}
+ }
+ return s;
+}
+function envelope(){
+ return `<rect x="0" y="-700" width="700" height="700" fill="none" stroke="var(--mute)" stroke-width="4" stroke-dasharray="18 12"/><line x1="-60" x2="900" y1="-1200" y2="-1200" stroke="var(--red)" stroke-width="4" stroke-dasharray="18 12"/><text x="-60" y="-1220" font-size="38" stroke-width="8">สูงสุดระหว่างแข่ง 1,200 มม.</text><text x="710" y="-660" font-size="38" stroke-width="8">กรอบเริ่ม</text><text x="710" y="-620" font-size="38" stroke-width="8">700 มม.</text><line x1="-80" x2="900" y1="0" y2="0" stroke="var(--ink)" stroke-width="6"/>`;
+}
+
+/* ---------- Hero: field section ---------- */
+{
+ const s=$('hero');let g='';
+ const L1=600,L2=900;
+ // ground
+ g+=`<rect x="-60" y="0" width="4070" height="60" fill="var(--con)"/>`;
+ // L1 block
+ g+=`<rect x="700" y="${-L1}" width="3310" height="${L1}" fill="var(--l1)" stroke="var(--ink)" stroke-width="5"/>`;
+ // transfer area mark
+ g+=`<rect x="700" y="${-L1-14}" width="420" height="14" fill="var(--red)"/><text x="710" y="${-L1-40}" font-size="58">Transfer Area</text>`;
+ // tower on L1
+ g+=`<rect x="1320" y="${-L1-14}" width="440" height="14" fill="var(--green)"/>`+
+   `<rect x="1365" y="${-L1-350}" width="350" height="350" fill="var(--earth)" stroke="var(--ink)" stroke-width="5"/><rect x="1365" y="${-L1-700}" width="350" height="350" fill="var(--earth)" stroke="var(--ink)" stroke-width="5"/><rect x="1440" y="${-L1-900}" width="200" height="200" fill="var(--red)" stroke="var(--ink)" stroke-width="5"/>`;
+ g+=`<text x="1790" y="${-L1-160}" font-size="58">Earth 350</text><text x="1790" y="${-L1-510}" font-size="58">Earth 350</text><text x="1660" y="${-L1-800}" font-size="58">Sky 200</text>`;
+ // L2 block
+ g+=`<rect x="2280" y="${-L2}" width="1730" height="300" fill="var(--con)" stroke="var(--ink)" stroke-width="5"/>`;
+ // central pillar
+ const px=2930;
+ g+=`<rect x="${px-135}" y="${-L2-800}" width="270" height="800" fill="var(--con2)" stroke="var(--ink)" stroke-width="5"/>`;
+ // robot B on L2
+ g+=robot({v:'B',x:px-490,base:L2,c:935,obj:'ball'});
+ // mustika pillar on ground
+ g+=`<rect x="150" y="-500" width="270" height="500" fill="var(--con2)" stroke="var(--ink)" stroke-width="5"/><circle cx="285" cy="-554" r="105" fill="#fff" stroke="var(--ink)" stroke-width="4"/><path d="M195 -600 Q285 -660 380 -610" fill="none" stroke="#2a4fd0" stroke-width="14"/><text x="120" y="-700" font-size="58">Mustika Pillar 500</text>`;
+ // dimension lines
+ const dim=(x,h0,h1,lab,side)=>{const a=side<0?'end':'start',tx=x+side*24;return `<line x1="${x}" x2="${x}" y1="${-h0}" y2="${-h1}" stroke="var(--ink)" stroke-width="4"/><line x1="${x-18}" x2="${x+18}" y1="${-h0}" y2="${-h0}" stroke="var(--ink)" stroke-width="4"/><line x1="${x-18}" x2="${x+18}" y1="${-h1}" y2="${-h1}" stroke="var(--ink)" stroke-width="4"/><text x="${tx}" y="${-(h0+h1)/2+20}" font-size="62" font-weight="600" text-anchor="${a}">${lab}</text>`;};
+ g+=dim(640,0,L1,'L1 600',-1)+dim(1240,L1,L1+900,'Tower 900',-1)+dim(2230,L1,L2,'+300',-1)+dim(3220,L2,L2+800,'เสา 800',1)+dim(3420,L2,L2+1200,'หุ่นสูงสุด 1,200',1);
+ g+=`<text x="2300" y="${-L2+80}" font-size="58">Level 2 (3000×3000)</text><text x="1900" y="${-L1+90}" font-size="58">Level 1 (6000×6000)</text><text x="-40" y="44" font-size="52">พื้นล่าง (Ground) · ทางลาดขึ้น L1 ยาว 3,500 มม. อยู่อีกด้านของ L1</text>`;
+ g+=`<text x="2290" y="${-L2-1270}" font-size="52">ปากจับยกก้นลูกให้พ้นเสา 800 มม.</text>`;
+ s.innerHTML=g;
+}
+
+/* ---------- Price cards ---------- */
+$('pick').innerHTML=['A','B','C'].map(k=>`<div class="pc${k==='B'?' rec':''}"><b>${esc(VAR[k].name)}</b><span class="n">${fmt(T[k])} ฿</span><small>${esc(VAR[k].tag)} · เหลือ ${fmt(LIM-T[k])} ฿</small></div>`).join('');
+
+/* ---------- Rules table ---------- */
+const RULES=[
+ ['การควบคุม','อัตโนมัติ 100% เริ่มด้วยสวิตช์ Start เท่านั้น','ESP32 รันเครื่องสถานะ ห้ามรับข้อมูลจาก TR','11.2, 11.3, 11.11'],
+ ['ขนาดตอนเริ่ม','≤ 700 × 700 × 700 มม.','แชสซี 680 × 680 เสาลิฟต์ชั้นแรกสูง 690','11.5'],
+ ['ขนาดระหว่างแข่ง','≤ 1400 × 1000 × 1200 มม.','ลิฟต์สองชั้นยืดได้ถึง 1,195 มม.','11.6, 11.7'],
+ ['Complete Tower','Earth 350 + Earth 350 + Sky 200 = 900 มม.','วาง Sky ต้องยกก้นบล็อกให้สูงกว่า 700 มม. ตั้งไว้ 720','2, 3.5'],
+ ['Central Pillar บน L2','สูง 800 หลุม Ø180 ลึก 100 ลูก Ø210','ก้นลูกต้องสูงกว่า 830 ตอนเคลื่อนเข้าคร่อมเสา ช่อง U กว้าง 400 > เสา Ø270','2'],
+ ['ขึ้น L1','สูง 600 ทางลาดยาว 3,500 (ชัน ~9.7°) หรือบันไดขั้นละ 150','ขับ 4 ล้อ แรงบิดรวมพอขึ้นทางลาด ใช้ทางลาดไม่ใช้บันได','2, 4.3.2'],
+ ['ขึ้น L2','สูงกว่า L1 300 มม. ไม่มีบันได ปีนได้ทุกด้าน','ขายืดได้ 320 มม. สองคู่ (แบบ B, C)','2'],
+ ['ถือของ','BR ถือได้ไม่เกิน 2 บล็อก ห้ามถือบล็อกพร้อม Mustika','A, B ถือ 1 ก้อน C ถือ 2 ก้อน (มือจับ + ชั้นพัก)','4.4.2'],
+ ['ห้ามลาก','ต้องยกและถือบล็อก ห้ามดัน ลาก ไถ','ToF ชี้พื้นยืนยันว่ายกพ้นพื้นก่อนขับ','4.4.1'],
+ ['รับ Mustika','ส่งมือต่อมือใน Transfer Area ห้ามแตะพื้น','ปากจับเปิดรอที่ความสูงคงที่ ToF สั่งหุบเมื่อลูกเข้า','4.4.3'],
+ ['แบตเตอรี่','nominal ≤ 24 V สูงสุด ≤ 42 V ห้ามตะกั่วกรดและแบบซีลด้วยกาว','LiPo 3S 11.1 V (เต็ม 12.6 V)','11.13–11.16'],
+ ['ระบบลม','≤ 600 kPa ถังลมมาตรฐานหรือขวดพลาสติกสภาพดี','ขวด PET เติม 550 kPa + เซฟตี้วาล์ว 600 kPa','11.15'],
+ ['ความปลอดภัย','E-Stop สีแดงเขียน STOP ต่อสายตรง + Freeze/Resume ไร้สาย','ปุ่ม NC ตัดคอยล์รีเลย์ รีโมท ESP-NOW/BLE','12.2, 11.4'],
+ ['คลื่นวิทยุ','Wi-Fi, Zigbee, Bluetooth เท่านั้น','ใช้เฉพาะ Start และ Freeze/Resume','11.9, 11.10'],
+ ['น้ำหนัก','TR + BR รวมแบตเตอรี่ ≤ 60 กก.','BR หนัก 11–15.5 กก. เหลือให้ TR อย่างน้อย 44 กก.','11.8']
+];
+$('rulesT').tBodies[0].innerHTML=RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">${esc(r[3])}</td></tr>`).join('');
+
+/* ---------- Comparison ---------- */
+const CMP=[
+ ['ราคา',k=>fmt(T[k])+' บาท'],
+ ['เงินเหลือจาก 18,000',k=>fmt(LIM-T[k])+' บาท'],
+ ['น้ำหนักโดยประมาณ',k=>VAR[k].wt],
+ ['ขึ้น L1 (ทางลาด)',k=>'ได้'],
+ ['ขึ้น L2',k=>({A:'ไม่ได้',B:'ได้ ~2 ครั้งต่อแมตช์',C:'ได้ ~3 ครั้งต่อแมตช์'})[k]],
+ ['บล็อกต่อเที่ยว',k=>k==='C'?'2 (Earth + Sky บนชั้นพัก)':'1'],
+ ['เที่ยวต่อ Tower',k=>k==='C'?'2':'3'],
+ ['วาง Mustika (250)',k=>k==='A'?'ไม่ได้':'ได้'],
+ ['พลิก Sky Block คู่แข่ง',k=>k==='C'?'ได้':'ไม่ได้'],
+ ['ระบุตำแหน่ง',k=>k==='C'?'encoder + IMU + ล้อวัดระยะ + ToF ผนัง':'encoder + IMU + ToF ผนัง'],
+ ['คะแนนเป้าหมายของ BR',k=>VAR[k].score],
+ ['เวลาพัฒนาที่ควรมี',k=>({A:'1–1.5 เดือน',B:'2–3 เดือน',C:'3 เดือนขึ้นไป'})[k]],
+ ['ความเสี่ยงหลัก',k=>({A:'คะแนนเพดานต่ำ',B:'ลำดับปีน L2',C:'งบสำรองน้อย กลไกเยอะ'})[k]]
+];
+$('cmpT').innerHTML=`<thead><tr><th></th>${['A','B','C'].map(k=>`<th>${esc(VAR[k].name)}</th>`).join('')}</tr></thead><tbody>`+CMP.map(r=>`<tr><td>${esc(r[0])}</td>${['A','B','C'].map(k=>`<td class="${k==='B'?'hl':''}">${esc(r[1](k))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+/* ---------- Variant sections ---------- */
+function bomTable(k){
+ const rows=BOM[k];let h='',grand=0;
+ G.forEach((gname,gi)=>{const rs=rows.filter(r=>r[0]===gi);if(!rs.length)return;const sub=rs.reduce((s,r)=>s+r[3]*r[4],0);grand+=sub;
+  h+=`<tr class="g"><td colspan="4">${esc(gname)}</td><td class="r">${fmt(sub)}</td></tr>`;
+  h+=rs.map(r=>`<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">${r[3]} ${esc(r[5]||'ชิ้น')}</td><td class="r">${fmt(r[4])}</td><td class="r">${fmt(r[3]*r[4])}</td></tr>`).join('');});
+ h+=`<tr class="t"><td colspan="4">รวมทั้งหมด</td><td class="r">${fmt(grand)} บาท</td></tr>`;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>รายการ</th><th>สเปก / ใช้ทำอะไร</th><th class="r">จำนวน</th><th class="r">ราคา/หน่วย</th><th class="r">รวม (บาท)</th></tr></thead><tbody>${h}</tbody></table></div>`;
+}
+for(const k of ['A','B','C']){
+ const v=VAR[k];
+ const pose=Object.assign({nums:true},v.pose);
+ const svg=`<svg viewBox="-120 -1300 1060 1380" role="img" aria-label="ภาพด้านข้างของ${esc(v.name)} ตามสเกล หน้าหุ่นอยู่ทางขวา">${envelope()}${robot(pose)}</svg>`;
+ $('sec'+k).innerHTML=`<div class="draw"><figure>${svg}<figcaption>ภาพด้านข้างตามสเกล หน้าหุ่นอยู่ทางขวา เส้นประเทาคือกรอบตอนเริ่ม ${k==='B'?'ท่าในภาพ: ถือ Mustika ยกสุด':k==='C'?'ท่าในภาพ: ถือ Earth Block และ Sky Block บนชั้นพัก':'ท่าในภาพ: ยก Earth Block ก้อนที่สอง'}</figcaption></figure><ol class="key">${v.key.map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ol></div>
+ <div><h2>${esc(v.name)}</h2><div class="tagrow"><span class="tag${k==='B'?' y':''}">${esc(v.tag)}</span><span class="tag">${fmt(T[k])} บาท</span><span class="tag">${esc(v.wt)}</span><span class="tag">เป้า ${esc(v.score)} คะแนน</span></div>
+ <p>${esc(v.sum)}</p><h3>หลักการทำงาน</h3><ol>${v.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <div class="pros"><div><b>จุดเด่น</b><ul>${v.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>ข้อจำกัด</b><ul>${v.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ <h3>รายการวัสดุและอุปกรณ์</h3>${bomTable(k)}
+ <p style="margin-top:10px"><button type="button" data-copy="${k}">คัดลอกรายการเป็น CSV</button> <span class="muted" id="cp${k}" aria-live="polite"></span></p></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const k=b.dataset.copy;
+ const csv=['หมวด,รายการ,สเปก,จำนวน,ราคาต่อหน่วย,รวม'].concat(BOM[k].map(r=>[G[r[0]],r[1],r[2],r[3],r[4],r[3]*r[4]].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))).join('\n');
+ navigator.clipboard.writeText(csv).then(()=>{$('cp'+k).textContent='คัดลอกแล้ว วางใน Excel หรือ Google Sheets ได้'},()=>{$('cp'+k).textContent='คัดลอกไม่ได้ในหน้านี้'});});
+
+/* ---------- Climb steps ---------- */
+const STEPS=[
+ ['1 เข้าหาผนัง','ToF หน้าสองตัวจัดให้หุ่นตั้งฉากกับผนัง L2 หยุดห่าง ~10 มม.',{x:-692,raise:0}],
+ ['2 ยืดขาทั้งสองคู่','กระบอกลมดันขาหน้าและขาหลังลงพร้อมกัน ตัวหุ่นลอยสูงกว่าพื้น L2 ราว 10 มม.',{x:-692,raise:310,fl:1,rl:1}],
+ ['3 เดินหน้าด้วยล้อเท้าหลัง','ล้อที่เท้าขาหลังขับไป 220 มม. จนเท้าขาหน้าแตะผนัง ครึ่งหน้าของหุ่นยื่นอยู่เหนือ L2',{x:-470,raise:310,fl:1,rl:1}],
+ ['4 หดขาหน้า','ล้อลูกบอลหน้าลงพื้น L2 หุ่นยืนบนล้อหน้าบน L2 และขาหลังบน L1',{x:-470,raise:310,fl:0,rl:1}],
+ ['5 ขับต่อจนขาหลังถึงผนัง','ล้อขับหลักขึ้นอยู่บน L2 แล้ว ขับพร้อมล้อเท้าหลังจนเท้าหลังแตะผนัง',{x:-100,raise:310,fl:0,rl:1}],
+ ['6 หดขาหลัง','หุ่นทั้งตัวอยู่บน L2 จุดศูนย์ถ่วงอยู่หน้าขอบ ขับต่อได้ทันที',{x:-60,base:300,raise:0}]
+];
+$('steps').innerHTML=STEPS.map((st,i)=>{const o=Object.assign({v:'B',c:300,obj:'ball'},st[2]);
+ const g=`<rect x="-820" y="0" width="1600" height="40" fill="var(--l1)"/><rect x="0" y="-300" width="780" height="340" fill="var(--con)" stroke="var(--ink)" stroke-width="5"/><line x1="-820" x2="0" y1="0" y2="0" stroke="var(--ink)" stroke-width="5"/>`;
+ return `<div class="step" id="st${i}"><svg viewBox="-820 -1080 1600 1130" role="img" aria-label="${esc(st[0])}">${g}${robot(o)}</svg><p><b>${esc(st[0])}</b><br>${esc(st[1])}</p></div>`;}).join('');
+let timer=null;
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));$('play').textContent='เล่นลำดับทีละจังหวะ';return;}
+ let i=0;const tick=()=>{document.querySelectorAll('.step').forEach((e,j)=>e.classList.toggle('on',j===i));i=(i+1)%STEPS.length;};tick();timer=setInterval(tick,1600);$('play').textContent='หยุด';});
+
+/* ---------- Clamp top view ---------- */
+{
+ let g='';
+ const k='stroke="var(--ink)" stroke-width="5"';
+ // chassis U: front at top (y=0), rear at y=680
+ g+=`<path d="M0 0 H140 V560 H540 V0 H680 V680 H0 Z" fill="var(--con)" ${k}/>`;
+ g+=`<rect x="330" y="560" width="40" height="120" fill="var(--ink)"/>`;
+ // earth block
+ g+=`<rect x="165" y="120" width="350" height="350" fill="var(--earth)" ${k}/>`;
+ g+=`<rect x="240" y="195" width="200" height="200" fill="none" stroke="var(--red)" stroke-width="5" stroke-dasharray="16 10"/><circle cx="340" cy="295" r="105" fill="none" stroke="#2a4fd0" stroke-width="5" stroke-dasharray="16 10"/>`;
+ // jaws
+ g+=`<rect x="141" y="150" width="22" height="290" fill="var(--yel)" stroke="#111" stroke-width="4"/><rect x="517" y="150" width="22" height="290" fill="var(--yel)" stroke="#111" stroke-width="4"/>`;
+ g+=`<rect x="146" y="440" width="12" height="120" fill="var(--ink)"/><rect x="522" y="440" width="12" height="120" fill="var(--ink)"/>`;
+ // rail and racks
+ g+=`<rect x="100" y="600" width="480" height="18" fill="var(--con2)" ${k}/><rect x="152" y="585" width="180" height="10" fill="var(--ink)"/><rect x="348" y="623" width="180" height="10" fill="var(--ink)"/><circle cx="340" cy="609" r="26" fill="var(--con2)" ${k}/>`;
+ // labels
+ g+=`<text x="340" y="-24" text-anchor="middle" font-size="30" stroke-width="7">หน้าหุ่น · ช่อง U กว้าง 400</text>`;
+ g+=`<text x="340" y="740" text-anchor="middle" font-size="30" stroke-width="7">เซอร์โว + เฟืองสะพานคู่บนราง MGN12</text>`;
+ g+=`<line x1="163" x2="517" y1="500" y2="500" stroke="var(--ink)" stroke-width="3"/><text x="340" y="530" text-anchor="middle" font-size="28" stroke-width="7">ช่วงหุบ 190–380 มม.</text>`;
+ g+=`<text x="340" y="150" text-anchor="middle" font-size="28" stroke-width="7">Earth 350</text><text x="340" y="303" text-anchor="middle" font-size="26" stroke-width="7" style="fill:var(--red)">Sky 200</text><text x="340" y="420" text-anchor="middle" font-size="26" stroke-width="7" style="fill:#2a4fd0">Mustika Ø210</text>`;
+ g+=`<text x="70" y="300" text-anchor="middle" font-size="26" stroke-width="7" transform="rotate(-90 70 300)">แขนซ้าย 140</text><text x="610" y="300" text-anchor="middle" font-size="26" stroke-width="7" transform="rotate(90 610 300)">แขนขวา 140</text>`;
+ $('clampSvg').innerHTML=g;
+}
+
+/* ---------- Power diagram ---------- */
+{
+ const box=(x,y,w,h,t1,t2,dash)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--con2)" stroke="var(--ink)" stroke-width="2" ${dash?'stroke-dasharray="8 6"':''}/><text x="${x+w/2}" y="${y+(t2?h/2-4:h/2+7)}" text-anchor="middle" font-size="19" font-weight="600" stroke-width="0">${t1}</text>${t2?`<text x="${x+w/2}" y="${y+h/2+20}" text-anchor="middle" font-size="16" stroke-width="0" style="fill:var(--mute)">${t2}</text>`:''}`;
+ const ar=(x1,y1,x2,y2,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ah)" ${dash?'stroke-dasharray="6 5"':''}/>`;
+ let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+ g+=box(10,30,150,60,'LiPo 3S','11.1 V 2200 mAh')+ar(160,60,195,60)+box(195,30,110,60,'ฟิวส์ 30 A')+ar(305,60,340,60)+box(340,30,130,60,'สวิตช์หลัก')+ar(470,60,505,60)+box(505,30,150,60,'รีเลย์ 40 A','หน้าสัมผัสหลัก')+ar(655,60,690,60)+box(690,30,180,60,'บัส 12 V','ไฟหลักทั้งหุ่น');
+ g+=`<rect x="505" y="130" width="150" height="60" rx="8" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><text x="580" y="157" text-anchor="middle" font-size="19" font-weight="700" stroke-width="0" style="fill:#fff">E-Stop (NC)</text><text x="580" y="178" text-anchor="middle" font-size="15" stroke-width="0" style="fill:#fff">อนุกรมกับคอยล์</text>`+ar(580,130,580,92);
+ const rows=[['BTS7960 × 3','มอเตอร์ล้อซ้าย / ขวา / ลิฟต์',0],['XL4015 → 5 V','ESP32 + เซนเซอร์ I2C',0],['XL4015 → 6.8 V','เซอร์โวมือจับ',0],['MOSFET 2 ช่อง','โซลินอยด์วาล์วขาปีน',1]];
+ rows.forEach((r,i)=>{const y=230+i*55;g+=`<line x1="780" y1="90" x2="780" y2="${y+22}" stroke="var(--ink)" stroke-width="2.5"/>`+ar(780,y+22,700,y+22,r[2])+box(470,y,230,45,r[0],'',r[2])+ar(470,y+22,400,y+22,r[2])+box(130,y,270,45,r[1],'',r[2]);});
+ g=g.replace('</defs>','</defs><g transform="translate(170,0)">')+'</g>';
+ g+=box(8,268,160,78,'รีโมท','Start/Freeze/Resume')+ar(168,307,300,307,1)+`<text x="234" y="296" font-size="14" text-anchor="middle" stroke-width="5">ESP-NOW/BLE</text>`;
+ $('pwr').innerHTML=g;
+}
+
+/* ---------- Mission route ---------- */
+const ROUTE=[
+ ['Start','กดสวิตช์ Start ที่ Start/Retry Zone','A B C'],
+ ['ขึ้นทางลาด','ขับตามมุมหันจาก IMU จนมุมเอียงกลับเป็น 0°','A B C'],
+ ['รับบล็อก','จอดคร่อมบล็อกใน Transfer Area หุบปากจับ ยกพ้นพื้น','A B C'],
+ ['วางบน Building Spot','หาสีเขียว คร่อมจุด ลดลิฟต์วาง วนจนครบ Tower','A B C'],
+ ['Tower ที่สอง','ใน L1 Shared Area ครบ Sanctuary Mandate','A B C'],
+ ['รับ Mustika','เปิดปากจับรอ TR ส่งลูกมือต่อมือ','B C'],
+ ['ปีนขึ้น L2','ขาลมหกจังหวะ','B C'],
+ ['วางบน Central Pillar','คร่อมเสา ปล่อยลูกลงหลุม ถอยออก','B C'],
+ ['พลิก Sky Block','ไล่พลิกบล็อกคู่แข่งใน Shared Area','C'],
+ ['หยุดนิ่งเมื่อหมดเวลา','ห้ามแตะ Tower หรือลูก ไม่งั้นได้ 0 คะแนน (8.6.1)','A B C']
+];
+$('route').innerHTML=ROUTE.map(r=>`<li><b>${esc(r[0])}</b>${esc(r[1])}<br><em>แบบ ${esc(r[2])}</em></li>`).join('');
+
+/* ---------- Timeline ---------- */
+const TL={
+ A:[['ขึ้น L1',15,'mv'],['Tower 1',45,'bd'],['Tower 2 (Shared)',50,'bd'],['Tower 3',50,'bd'],['สำรอง',20,'sp']],
+ B:[['ขึ้น L1',15,'mv'],['Tower 1',45,'bd'],['Tower 2 (Shared)',50,'bd'],['รับลูก',10,'ball'],['ปีน',15,'cl'],['วางลูก',15,'ball'],['สำรอง',30,'sp']],
+ C:[['ขึ้น L1',15,'mv'],['Tower 1',32,'bd'],['Tower 2',35,'bd'],['รับลูก',10,'ball'],['ปีน',15,'cl'],['วางลูก',13,'ball'],['พลิก Sky',35,'fl'],['สำรอง',25,'sp']]
+};
+$('tl').innerHTML=['A','B','C'].map(k=>{const sum=TL[k].reduce((s,x)=>s+x[1],0);return `<div><b>${esc(VAR[k].name)}</b><br><span class="muted">${sum} วินาที</span></div><div class="bar" role="img" aria-label="${esc(TL[k].map(x=>x[0]+' '+x[1]+' วินาที').join(', '))}">${TL[k].map(x=>{const w=x[1]/180*100;return `<div class="k-${x[2]}" style="width:${w}%" title="${esc(x[0])} ${x[1]} วินาที">${w>=12?esc(x[0])+' '+x[1]+'s':(w>=6?x[1]+'s':'')}</div>`;}).join('')}</div>`;}).join('');
+
+/* ---------- Tools not in budget ---------- */
+const TOOLS=[
+ ['ที่ชาร์จ LiPo แบบ balance (B6 หรือเทียบเท่า)','ชาร์จแบต 3S อย่างปลอดภัย','900'],
+ ['ถุงหรือกล่องกันไฟสำหรับ LiPo','เก็บและชาร์จแบต','250'],
+ ['ที่สูบลมจักรยานมีเกจ หรือปั๊มลม 12 V','เติมขวด PET ถึง 550 kPa ก่อนแมตช์','600'],
+ ['มัลติมิเตอร์','เช็กแรงดันและวงจร E-Stop','350'],
+ ['สนามซ้อมไม้อัด (L1 600 + ทางลาด + ขั้น L2 300)','ทดสอบการขึ้นลง','1,200'],
+ ['กล่องลูกฟูก 350 และ 200 มม. + ลูกวอลเลย์บอลเบอร์ 5','วัตถุซ้อม','ไม่รวม']
+];
+$('toolsT').tBodies[0].innerHTML=TOOLS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="r">${esc(r[2])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
